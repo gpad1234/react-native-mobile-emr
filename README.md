@@ -260,6 +260,46 @@ Ideas for future development:
 
 ---
 
+## WSL2 Ubuntu Development
+
+The mobile frontend (Expo + React Native) can be developed from WSL2 with the
+Android emulator running on the Windows host.
+
+### Setup
+
+```bash
+# Clone
+git clone https://github.com/gpad1234/react-native-mobile-emr.git
+cd react-native-mobile-emr
+
+# Terminal 1 — Backend (bind to all interfaces so Windows-side emulator can reach it)
+cd backend
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# Terminal 2 — Mobile frontend
+cd mobile-frontend
+npm install
+npx expo start
+```
+
+### API URL routing in WSL2
+
+WSL2 automatically forwards its ports to the Windows host, so `10.0.2.2:8000`
+(the Android emulator's route to the Windows host) reaches the WSL2 backend
+without any extra configuration.
+
+| Target | `BASE_URL` used |
+|--------|-----------------|
+| Android emulator | `http://10.0.2.2:8000` (auto-selected by `Platform.OS`) |
+| Expo web / iOS simulator | `http://localhost:8000` (auto-selected) |
+| Physical device | Set `EXPO_PUBLIC_API_URL=http://<windows-lan-ip>:8000` in `mobile-frontend/.env` |
+
+The selection logic lives in `mobile-frontend/src/lib/api.js`.
+
+---
+
 ## Production Deployment (DigitalOcean Droplet)
 
 The `deploy/` folder contains everything needed to run this on a Linux server.
