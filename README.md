@@ -569,3 +569,6 @@ All child tables use `ON DELETE CASCADE` enforced at the ORM layer (`cascade="al
 | `dynamic(..., {ssr:false})` for GlucoseChart | Recharts uses browser APIs (ResizeObserver); disabling SSR prevents hydration mismatch |
 | Pydantic `*Create` / `*Response` split | Prevents accidental over-posting and leaking internal DB columns |
 | Enums stored as strings | Readable JSON responses without enum serialization boilerplate |
+
+
+adb kill-server && adb start-server && adb devices
